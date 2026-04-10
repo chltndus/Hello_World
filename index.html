@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World ✨ | Next-Gen Experience</title>
+    <!-- Premium Web Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Vercel/Stripe inspired dark mode aesthetic */
+            --bg-color: #09090b;
+            --primary-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #ec4899 100%);
+            --cursor-color: 255, 255, 255;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* Hide default cursor for custom implementation */
+            cursor: none; 
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* SVG Noise Overlay for premium texture */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 50;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Background Canvas Container */
+        #interactive-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+        }
+
+        /* Ambient Pulsing Glow */
+        .ambient-glow {
+            position: absolute;
+            width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, rgba(9,9,11,0) 70%);
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 2;
+            animation: pulse-glow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+
+        /* Glassmorphic 3D Container */
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            padding: 4rem 6rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.1s;
+        }
+
+        /* Interactive Typography */
+        h1 {
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            background: var(--primary-gradient);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 5s ease infinite;
+            filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.4));
+            position: relative;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            margin-top: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            overflow: hidden;
+        }
+
+        .subtitle span {
+            display: inline-block;
+            transform: translateY(100%);
+            animation: slide-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes slide-up {
+            to { transform: translateY(0); }
+        }
+
+        /* Custom Soft Cursor */
+        .cursor-dot, .cursor-ring {
+            position: fixed;
+            top: 0; left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-dot {
+            width: 6px; height: 6px;
+            background: rgb(var(--cursor-color));
+            transition: transform 0.1s ease;
+        }
+
+        .cursor-ring {
+            width: 36px; height: 36px;
+            border: 1px solid rgba(var(--cursor-color), 0.4);
+            transition: transform 0.2s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+        }
+
+        /* UI Version Tag */
+        .version-badge {
+            position: absolute;
+            top: 2.5rem;
+            left: 2.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            z-index: 10;
+            color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .version-badge:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 4rem; }
+            .glass-card { padding: 3rem 2rem; }
+            .subtitle { font-size: 0.9rem; letter-spacing: 0.2em; }
+            .version-badge { top: 1.5rem; left: 50%; transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Textured Noise Layer -->
+    <div class="noise"></div>
+
+    <!-- Node Network Background -->
+    <canvas id="interactive-bg"></canvas>
+
+    <!-- Center Glow Point -->
+    <div class="ambient-glow"></div>
+    
+    <div class="version-badge" data-cursor="hover">VER 4.0 // NEXT GEN</div>
+
+    <div class="glass-card" id="tilt-card">
+        <h1 data-cursor="text">HELLO WORLD</h1>
+        <div class="subtitle">
+            <span>Welcome to the future</span>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <script>
+        // --- 1. Custom Smooth Cursor ---
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX, ringY = mouseY;
+        
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Dot follows instantly
+            cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+        });
+
+        // Ring follows with interpolation (easing)
+        function animateCursor() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            
+            cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor state interactions
+        document.querySelectorAll('[data-cursor]').forEach(elem => {
+            elem.addEventListener('mouseenter', (e) => {
+                const type = e.target.getAttribute('data-cursor');
+                if (type === 'hover') {
+                    // Slight expansion on buttons
+                    cursorRing.style.width = '60px';
+                    cursorRing.style.height = '60px';
+                    cursorRing.style.background = 'rgba(255,255,255,0.05)';
+                } else if (type === 'text') {
+                    // Magnetic massive expansion on main text
+                    cursorRing.style.width = '120px';
+                    cursorRing.style.height = '120px';
+                    cursorRing.style.borderColor = 'transparent';
+                    cursorRing.style.background = 'rgba(255,255,255,0.05)';
+                    cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) scale(0)`;
+                }
+            });
+            elem.addEventListener('mouseleave', () => {
+                // Reset
+                cursorRing.style.width = '36px';
+                cursorRing.style.height = '36px';
+                cursorRing.style.background = 'transparent';
+                cursorRing.style.borderColor = 'rgba(255,255,255,0.4)';
+                cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) scale(1)`;
+            });
+        });
+
+        // --- 2. Card 3D Tilt Effect ---
+        const card = document.getElementById('tilt-card');
+        
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 35;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / -35;
+            
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+        
+        // Reset tilt when mouse leaves window
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // --- 3. Interactive WebGL/Canvas Node Network ---
+        const canvas = document.getElementById('interactive-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            
+            // Amount of particles based on screen width
+            const count = Math.min(window.innerWidth / 15, 100); 
+            for(let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() - 0.5) * 0.6,
+                    size: Math.random() * 2 + 0.5
+                });
+            }
+        }
+        initCanvas();
+        window.addEventListener('resize', initCanvas);
+
+        function drawNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const connectionDistance = 140;
+            const mouseInteractionDistance = 200;
+            
+            for(let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                // Edges bounce
+                if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                
+                // Render dot
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(139, 92, 246, 0.4)'; // Purple tint
+                ctx.fill();
+                
+                // Internal network links
+                for(let j = i; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if(dist < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(139, 92, 246, ${1 - dist/connectionDistance})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+                
+                // Cursor interaction links
+                let mouseDist = Math.hypot(p.x - mouseX, p.y - mouseY);
+                if(mouseDist < mouseInteractionDistance) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(mouseX, mouseY);
+                    // Blueish links towards mouse cursor
+                    ctx.strokeStyle = `rgba(59, 130, 246, ${1 - mouseDist/mouseInteractionDistance})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                    
+                    // Minor magnetic pull towards mouse cursor
+                    p.x += (mouseX - p.x) * 0.005;
+                    p.y += (mouseY - p.y) * 0.005;
+                }
+            }
+            requestAnimationFrame(drawNetwork);
+        }
+        drawNetwork();
+    </script>
+</body>
+</html>
