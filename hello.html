@@ -127,6 +127,12 @@
                 this.size = Math.random() * 2 + 1; 
                 this.density = (Math.random() * 40) + 5;
                 
+                // Physics properties
+                this.vx = 0;
+                this.vy = 0;
+                this.friction = 0.85; // Damping
+                this.spring = 0.05;  // Pull back to base
+                
                 // Color mapping: slight gradient across the screen
                 const gradientPercent = (this.baseX / canvas.width);
                 const r = Math.floor(gradientPercent * 255);
@@ -146,6 +152,7 @@
             }
             
             update() {
+                // Interactive mouse physics
                 let dx = mouse.x - this.x;
                 let dy = mouse.y - this.y;
                 let distance = Math.sqrt(dx * dx + dy * dy);
@@ -154,33 +161,38 @@
                 let forceDirectionY = dy / distance;
                 let maxDistance = mouse.radius;
                 
-                // Force gets stronger closer to the mouse
                 let force = (maxDistance - distance) / maxDistance;
+                if (force < 0) force = 0;
                 
                 let directionX = forceDirectionX * force * this.density;
                 let directionY = forceDirectionY * force * this.density;
                 
                 if (distance < mouse.radius) {
                     if (mouse.clicked) {
-                        // Stronger push on click
-                        this.x -= directionX * 6; 
-                        this.y -= directionY * 6;
+                        // Stronger push on click (Explosion)
+                        this.vx -= directionX * 5; 
+                        this.vy -= directionY * 5;
                     } else {
                         // Normal gentle hover repulsion
-                        this.x -= directionX * 1.5;
-                        this.y -= directionY * 1.5;
-                    }
-                } else {
-                    // Return to base position with easing
-                    if (this.x !== this.baseX) {
-                        let dxBase = this.x - this.baseX;
-                        this.x -= dxBase / 20;
-                    }
-                    if (this.y !== this.baseY) {
-                        let dyBase = this.y - this.baseY;
-                        this.y -= dyBase / 20;
+                        this.vx -= directionX * 0.5;
+                        this.vy -= directionY * 0.5;
                     }
                 }
+                
+                // Spring physics to return to original position
+                let dxBase = this.baseX - this.x;
+                let dyBase = this.baseY - this.y;
+                
+                this.vx += dxBase * this.spring;
+                this.vy += dyBase * this.spring;
+                
+                // Apply friction
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                
+                // Update position
+                this.x += this.vx;
+                this.y += this.vy;
             }
         }
 
