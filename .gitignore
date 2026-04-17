@@ -1,0 +1,12 @@
+# Mac OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Environment files (just in case)
+.env
+*.pem
+*.key
+*.cert
